@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<title>A Little Story — Prashant × Lavanya</title>
+<style>
+:root{
+  --bg:#fff8f5;
+  --paper:#fffdfb;
+  --pink:#f4a3b9;
+  --rose:#bd5678;
+  --rose-deep:#9a3d5d;
+  --dark:#573744;
+  --muted:#876875;
+  --line:#f2d2dc;
+  --blush:#ffedf2;
+  --gold:#c79b61;
+  --shadow:0 16px 50px #7c3b5014;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;transition:background .3s,color .3s}
+body.dark{
+  --bg:#1c151d;
+  --paper:#291f29;
+  --dark:#fff0f4;
+  --muted:#d6b5c2;
+  --line:#583a49;
+  --blush:#342532;
+  --shadow:0 16px 50px #0005;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:30;background:#fff8f5e8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(14px,4vw,48px)}
+body.dark nav{background:#1c151de8}
+.logo{font-style:italic;color:var(--rose);font-size:21px;white-space:nowrap;text-decoration:none}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{font:11px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--dark);text-decoration:none;transition:.2s}
+.navlinks a:hover{color:var(--rose)}
+.theme{border:1px solid var(--line);border-radius:50%;width:37px;height:37px;background:var(--paper);color:var(--dark);display:grid;place-items:center;transition:.2s}
+.theme:hover{border-color:var(--rose);transform:rotate(15deg)}
+
+/* Hero */
+.hero{min-height:94vh;display:grid;place-items:center;text-align:center;position:relative;padding:80px 20px;background:radial-gradient(ellipse at 15% 20%,#ffe2eb 0,transparent 35%),radial-gradient(ellipse at 85% 75%,#f5e7d5 0,transparent 38%),var(--bg);overflow:hidden}
+body.dark .hero{background:radial-gradient(ellipse at 15% 20%,#3d2230 0,transparent 40%),radial-gradient(ellipse at 85% 75%,#362925 0,transparent 40%),var(--bg)}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#e9a0b5;opacity:.22;font-size:clamp(140px,25vw,280px);pointer-events:none}
+.hero:before{left:-2%;top:4%;transform:rotate(-18deg)}
+.hero:after{right:-2%;bottom:0;transform:rotate(16deg)}
+.hero-inner{position:relative;z-index:1;max-width:820px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(52px,11vw,112px);font-weight:normal;line-height:.92;margin:24px 0 18px;color:var(--rose)}
+h1 span{display:block;font-size:.48em;font-style:italic;color:var(--dark);margin-top:18px}
+.hero-sub{font-size:clamp(16px,2.5vw,20px);line-height:1.8;max-width:600px;margin:24px auto;color:var(--muted)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:40px;background:var(--rose);color:#fff;padding:14px 26px;box-shadow:0 10px 24px #bd56782a;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #bd56783a;background:var(--rose-deep)}
+.btn.light{background:var(--paper);color:var(--rose);border:1px solid var(--line);box-shadow:none}
+.btn.light:hover{border-color:var(--rose);background:var(--blush)}
+.hero-small{margin-top:38px;font:10px Arial,sans-serif;letter-spacing:2.5px;color:var(--rose)}
+
+/* Sections & Cards */
+section{padding:88px 20px;scroll-margin-top:60px}
+.wrap{max-width:1050px;margin:auto}
+.section-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+h2{font-size:clamp(34px,6vw,56px);font-weight:normal;margin:13px 0 17px;line-height:1.06}
+.section-head p{line-height:1.85;color:var(--muted);font-size:16px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+
+/* Opening */
+.opening{background:var(--blush)}
+.opening-card{max-width:780px;margin:auto;text-align:center;padding:clamp(30px,6vw,65px);position:relative}
+.opening-card:before{content:"✿";position:absolute;top:14px;left:22px;color:var(--pink);font-size:28px}
+.opening-card:after{content:"✿";position:absolute;bottom:14px;right:22px;color:var(--pink);font-size:28px}
+.opening-card p{font-size:18px;line-height:1.95;margin:18px auto;max-width:620px}
+
+/* Timeline */
+.timeline{max-width:780px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:21px;top:8px;bottom:15px;width:1px;background:var(--pink)}
+.chapter{position:relative;padding:0 0 27px 65px}
+.chapter-dot{position:absolute;left:10px;top:4px;width:23px;height:23px;background:var(--paper);border:2px solid var(--pink);border-radius:50%;display:grid;place-items:center;color:var(--rose);font-size:11px}
+.chapter-card{padding:24px 26px;transition:.25s}
+.chapter-card:hover{transform:translateX(4px)}
+.chapter-card small{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--rose);text-transform:uppercase}
+.chapter-card h3{font-weight:normal;font-size:26px;margin:9px 0}
+.chapter-card p{line-height:1.85;margin:0;color:var(--muted)}
+
+/* Anniversary & Live Counter */
+.anniversary{background:linear-gradient(135deg,#ffedf2,#fff8f1)}
+body.dark .anniversary{background:var(--blush)}
+.anniv-card{max-width:850px;margin:auto;text-align:center;padding:clamp(30px,7vw,70px);position:relative;overflow:hidden}
+.bigheart{font-size:58px;color:var(--pink);animation:beat 1.6s infinite;display:inline-block}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.date{font:12px Arial,sans-serif;letter-spacing:3px;color:var(--rose);margin:14px 0}
+.anniv-card h3{font-size:clamp(30px,6vw,52px);font-weight:normal;margin:12px}
+.anniv-card p{line-height:1.95;max-width:660px;margin:15px auto;color:var(--muted)}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:28px auto 10px}
+.count-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px}
+.count-box b{display:block;font-size:28px;font-weight:normal;color:var(--rose)}
+.count-box span{font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* Two-col notes */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{padding:28px;transition:.25s}
+.note:hover{transform:translateY(-4px)}
+.note .emoji{font-size:28px}
+.note h3{font-size:24px;font-weight:normal;margin:12px 0}
+.note p{line-height:1.8;color:var(--muted);margin:0}
+
+/* Reasons */
+.reasons-section{background:var(--blush)}
+.reasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.reason{padding:20px 15px;text-align:center;min-height:142px;display:flex;flex-direction:column;justify-content:center;transition:.2s}
+.reason:hover{transform:translateY(-4px);border-color:var(--pink)}
+.reason b{font-size:18px;font-weight:normal;color:var(--rose);display:block;margin-bottom:8px}
+.reason span{font-size:14px;line-height:1.6;color:var(--muted)}
+
+/* Nicknames */
+.nicknames{background:var(--bg)}
+.nick-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px;margin:auto}
+.nick{border:1px solid var(--line);background:var(--paper);color:var(--rose);padding:13px 22px;border-radius:40px;transition:.2s}
+.nick:hover,.nick.active{background:var(--rose);color:#fff;transform:translateY(-3px)}
+.nick-result{min-height:86px;max-width:650px;margin:26px auto 0;padding:20px 24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);text-align:center;font-size:18px;line-height:1.75;color:var(--dark);display:grid;place-items:center}
+
+/* Wax Seal Letter */
+.letter{background:var(--blush)}
+.letter-wrap{max-width:740px;margin:auto;text-align:center}
+.envelope-box{padding:38px 24px;cursor:pointer;transition:.25s}
+.envelope-box:hover{transform:translateY(-3px)}
+.wax-seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#d96b8e,#9c3b5c);color:#fff0f4;font-size:26px;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 8px 20px #9c3b5c44;border:2px solid #e695ae}
+.letter-paper{display:none;text-align:left;background:#fffdf8;color:#573744;padding:clamp(26px,6vw,55px);border:1px solid #ecd3d9;border-radius:16px;box-shadow:0 16px 40px #5d314018;margin-top:25px;line-height:2;animation:fade .5s ease}
+.letter-paper.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.letter-paper p{margin:0 0 17px}
+.signature{font-size:22px;font-style:italic;color:#a94c70}
+
+/* Surprise & Memory Jar */
+.surprise{background:var(--bg)}
+.surprise-box{max-width:720px;margin:auto;text-align:center;padding:36px 24px}
+.surprise-message{min-height:90px;display:grid;place-items:center;font-size:21px;line-height:1.7;padding:20px;color:var(--dark);font-style:italic}
+
+.jar-section{background:var(--blush)}
+.jar{max-width:760px;margin:auto;padding:clamp(22px,4vw,38px)}
+.jar-form{display:flex;gap:10px;margin:22px 0}
+.jar-form input{flex:1;min-width:0;padding:14px 18px;border:1px solid var(--line);border-radius:30px;background:var(--bg);color:var(--dark)}
+.jar-form input:focus{outline:none;border-color:var(--rose)}
+.memory-list{display:grid;gap:11px}
+.memory{background:var(--blush);border-radius:14px;padding:14px 18px;line-height:1.6;position:relative;padding-right:42px}
+.memory small{display:block;color:var(--rose);font:10px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.del-mem{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:16px}
+.del-mem:hover{color:var(--rose)}
+
+/* Promises & Final */
+.promise{background:var(--bg)}
+.promise-card{max-width:800px;margin:auto;padding:clamp(26px,6vw,55px);text-align:center}
+.promise-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin:28px auto}
+.promise-list div{padding:14px;border-bottom:1px solid var(--line);line-height:1.65}
+.promise-list b{color:var(--rose);font-weight:normal}
+.final{background:radial-gradient(circle at 20% 20%,#c95b82 0,transparent 45%),radial-gradient(circle at 80% 80%,#6b243f 0,transparent 50%),linear-gradient(135deg,#a8496c,#7a2b49);color:#fff5f7;text-align:center;padding:110px 20px 100px;position:relative;overflow:hidden}
+.final:before,.final:after{content:"♡";position:absolute;color:#ffffff12;font-size:clamp(160px,28vw,320px);pointer-events:none}
+.final:before{left:-4%;top:-6%;transform:rotate(-15deg)}
+.final:after{right:-4%;bottom:-8%;transform:rotate(18deg)}
+.final-inner{position:relative;z-index:1;max-width:760px;margin:auto}
+.final h2{font-size:clamp(40px,7.5vw,78px);font-weight:normal;line-height:1.05;margin:18px 0 24px}
+.final-note{background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #ffffff2e;border-radius:26px;padding:clamp(28px,5vw,48px);margin:28px auto 32px;box-shadow:0 20px 50px #2b0b1733}
+.final-note p{max-width:620px;margin:0 auto 18px;line-height:1.95;font-size:17.5px;color:#fff8fa}
+.final-note p:last-child{margin-bottom:0;font-style:italic;color:#ffe2ec}
+.final-milestones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 10px}
+.final-milestones span{background:#ffffff1c;border:1px solid #ffffff30;border-radius:30px;padding:7px 16px;font:11px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#ffe6ee}
+.final .signature{color:#ffe0e9;margin-top:26px;font-size:24px}
+.final-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.final .btn{background:#fff;color:#a8496c;box-shadow:0 12px 28px #2b0b1733}
+.final .btn:hover{background:#fff4f8;transform:translateY(-3px)}
+.final .btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+.final .btn.ghost:hover{background:#ffffff1a}
+.footer{text-align:center;padding:24px;background:var(--bg);color:var(--muted);font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+
+/* Floating Hearts */
+.float{position:fixed;bottom:-35px;z-index:60;pointer-events:none;color:#f2a0b8;animation:up 4.5s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(45deg);opacity:0}}
+
+@media(max-width:800px){
+  .navlinks{gap:10px}
+  .navlinks a{font-size:10px}
+  .navlinks a:nth-child(n+4){display:none}
+  .reasons-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  section{padding:68px 16px}
+  .two-col,.promise-list{grid-template-columns:1fr}
+  .counter-grid{grid-template-columns:repeat(2,1fr)}
+  .jar-form{flex-direction:column}
+  .jar-form button{padding:13px}
+  .hero{min-height:86vh}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo">a little story ♡</a>
+  <div class="navlinks">
+    <a href="#story">Our story</a>
+    <a href="#reasons">Reasons</a>
+    <a href="#nicknames">Names</a>
+    <a href="#letter">Letter</a>
+    <a href="#memories">Memories</a>
+  </div>
+  <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">☾</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">a keepsake made with love</div>
+    <h1>Prashant <span>× Lavanya</span></h1>
+    <p class="hero-sub">Some people become part of your story so quietly, and then one day you realise they have become one of your favourite chapters.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'});burstHearts(8)">Come inside, Baccha ♡</button>
+      <button class="btn light" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Read my letter ✉</button>
+    </div>
+    <div class="hero-small">A CLASS 5 MEETING · A CLASS 9 CONFESSION · OUR LITTLE STORY</div>
+  </div>
+</header>
+
+<section class="opening" id="welcome">
+  <div class="wrap">
+    <div class="opening-card paper">
+      <div class="kicker">a note before you begin</div>
+      <h2>For my favourite person</h2>
+      <p>Hi, meri Rasmalai. This little corner of the internet is for you. Every scroll is a page, and every word is my way of saying: I'm really glad our paths crossed.</p>
+      <p>Take your time. Read it with a smile. And remember that this is not just a webpage — it's a small piece of my heart, made especially for you.</p>
+      <div class="signature">With love, Prashant ♡</div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">chapter one · where it all began</div>
+      <h2>From strangers to us</h2>
+      <p>We didn't know the future. We just had ordinary school days, little conversations, familiar faces, and a story that was slowly finding its way.</p>
+    </div>
+    <div class="timeline">
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>Class 5 · The first page</small><h3>The van ride that started it</h3><p>We first met in a van. It might have seemed like an ordinary meeting at the time, but now it's one of the sweetest beginnings I can look back on. Funny how life can place someone in your path without telling you how important they might become.</p></div></div>
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>After that · Getting closer</small><h3>Familiar faces became special</h3><p>As time passed, we got closer. The little moments started to matter: seeing you, talking, sharing the same school space, and slowly becoming part of each other's everyday world.</p></div></div>
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>Class 7 · The quiet feelings</small><h3>A secret I kept in my heart</h3><p>By Class 7, I had feelings I didn't quite know how to express. Sometimes the heart knows what it wants long before the words are brave enough to say it.</p></div></div>
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>Class 8 · Still finding courage</small><h3>Some words took their time</h3><p>Class 8 came and went, and I still couldn't tell you everything I felt. I kept going through normal days, carrying a little hope and wondering when I would finally find the right moment.</p></div></div>
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>Class 9 · The brave page</small><h3>Finally, I confessed</h3><p>Then came Class 9. I finally found the courage to tell you how I felt. That moment became a turning point in our story — the beginning of a new chapter for us.</p></div></div>
+      <div class="chapter"><span class="chapter-dot">♡</span><div class="chapter-card paper"><small>13 November 2026 · Our date</small><h3>The day we became “we”</h3><p>13 November 2026 — a date I want to remember. The day our relationship officially began. One little date, so many feelings, and a whole new set of memories waiting ahead.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="anniversary" id="anniversary">
+  <div class="wrap">
+    <div class="anniv-card paper">
+      <div class="bigheart">♥</div>
+      <div class="date">13 NOVEMBER 2026</div>
+      <h3>Our first month, meri wali.</h3>
+      <p>One month together. It may look like a small number, but it holds so many smiles, conversations, thoughts, and moments that I want to keep close. Thank you for being part of my days. I hope we keep learning about each other, cheering each other on, and making memories at our own pace.</p>
+      <div class="counter-grid" id="counterGrid">
+        <div class="count-box"><b id="cDays">30</b><span>Days</span></div>
+        <div class="count-box"><b id="cHours">00</b><span>Hours</span></div>
+        <div class="count-box"><b id="cMins">00</b><span>Minutes</span></div>
+        <div class="count-box"><b id="cSecs">00</b><span>Seconds</span></div>
+      </div>
+      <p><b>Not a perfect story. A real one — and that's what makes it ours.</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="together">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">chapter two · little everyday magic</div>
+      <h2>The same-class kind of happiness</h2>
+      <p>Some memories don't need a grand plan. Sometimes the best part of a school day is simply knowing that your favourite person is somewhere nearby.</p>
+    </div>
+    <div class="two-col">
+      <div class="note paper"><div class="emoji">🏫</div><h3>Same classroom, special feeling</h3><p>Being in the same class gives us little chances to share ordinary moments. A glance, a smile, a quick conversation — tiny things that can stay in the mind long after the school bell.</p></div>
+      <div class="note paper"><div class="emoji">💬</div><h3>Our little conversations</h3><p>I don't need every conversation to be extraordinary. Even a simple “how was your day?” can mean a lot when it comes from someone special.</p></div>
+      <div class="note paper"><div class="emoji">🌷</div><h3>The little smiles</h3><p>Sometimes the smallest moment becomes the one you remember later. I hope we keep collecting those small, happy moments.</p></div>
+      <div class="note paper"><div class="emoji">✨</div><h3>More pages to come</h3><p>There are still so many school days, stories, jokes, and memories ahead. Let's enjoy them one at a time, without rushing the story.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reasons-section" id="reasons">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">chapter three · from my heart</div>
+      <h2>20 little reasons you're special</h2>
+      <p>Not a ranking, not a checklist. Just twenty small reminders of why you matter to me.</p>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason paper"><b>01 · Your smile</b><span>It makes an ordinary moment brighter.</span></div>
+     
